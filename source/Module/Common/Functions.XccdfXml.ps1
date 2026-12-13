@@ -215,7 +215,14 @@ function Get-StigRuleList
                 }
                 catch 
                 {
-                    Write-Host "Conversion for $($stigRule.Id) failed.  Error: $($_.Exception.Message)"
+                    <#
+                        Never reuse the previous rule's object here. That wrote the previous rule a second
+                        time and dropped this one, so the output looked complete when it was not. Keep the
+                        rule as a manual check and mark the conversion as failed.
+                    #>
+                    Write-Warning -Message "Conversion for $($stigRule.Id) failed. It is kept as a ManualRule with conversionstatus 'fail'. Error: $($_.Exception.Message)"
+                    $rules = [ManualRuleConvert]::new($stigRule).AsRule()
+                    $rules.ConversionStatus = 'fail'
                 }
 
                 foreach ($rule in $rules)
