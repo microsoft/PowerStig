@@ -71,7 +71,7 @@ function Get-ResourceMatchStatement
         }
         'WindowsFeatureRule'
         {
-            return '\[WindowsFeature\]|\[WindowsOptionalFeature\]'
+            return '\[WindowsFeature\]|\[WindowsOptionalFeature\]|\[Script\](?!.*\[Skip\])'
         }
         'WebAppPoolRule'
         {
