@@ -38,6 +38,30 @@ try
                 Enterprise Domain Controllers'
             },
             @{
+                <#
+                    The Windows Server 2025 STIG ends each identity with a period and the word Group.
+                #>
+                DisplayName = 'Deny log on as a batch job'
+                Constant = 'SeDenyBatchLogonRight'
+                Identity = 'Enterprise Admins,Domain Admins,Guests'
+                Force = 'false'
+                OrganizationValueRequired = $false
+                CheckContent = 'Verify the effective setting in Local Group Policy Editor.
+
+                Run gpedit.msc.
+
+                Navigate to Local Computer Policy &gt;&gt; Computer Configuration &gt;&gt; Windows Settings &gt;&gt; Security Settings &gt;&gt; Local Policies &gt;&gt; User Rights Assignment.
+
+                If the following accounts or groups are not defined for the "Deny log on as a batch job" user right, this is a finding:
+
+                Domain Systems Only:
+                - Enterprise Admins Group.
+                - Domain Admins Group.
+
+                All Systems:
+                - Guests Group.'
+            },
+            @{
                 DisplayName = 'Debug programs'
                 Constant = 'SeDebugPrivilege'
                 Identity = 'Administrators'

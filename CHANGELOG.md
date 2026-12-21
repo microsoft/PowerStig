@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+* Fixed user right identities that kept a trailing period in Windows Server 2025 [#1560](https://github.com/microsoft/PowerStig/issues/1560)
+
 ## [4.30.0] - 2026-06-19
 
 * This is a bulk add and cleanup update.

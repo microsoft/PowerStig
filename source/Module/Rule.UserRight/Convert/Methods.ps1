@@ -110,6 +110,9 @@ function Get-UserRightIdentity
             #>
             $line = $line -replace '^\s*-\s*', ''
 
+            # The Windows Server 2025 STIG ends each identity with a period (Administrators.)
+            $line = $line -replace '\s*\.\s*$', ''
+
             if
             (
                 $line.Trim() -notmatch ":|^If|^Microsoft|^Organizations|^Vendor|^The|^(Systems|Workstations)\sDedicated|Privileged Access" -and
