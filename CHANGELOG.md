@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+* Fixed the Windows Server 2025 configuration stopping on the PNRP and PowerShell-v2 rules, because Server 2025 no longer offers those features (V-278019, V-278026; on domain controllers too)
+
 ## [4.30.0] - 2026-06-19
 
 * This is a bulk add and cleanup update.

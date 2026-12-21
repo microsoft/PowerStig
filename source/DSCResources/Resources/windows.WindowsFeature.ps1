@@ -15,6 +15,42 @@ foreach ($rule in $rules)
         $rule.Name = 'FS-SMB1'
     }
 
+    <#
+        Windows Server 2025 no longer offers these features. The WindowsFeature resource throws when a
+        feature doesn't exist, even for Ensure = 'Absent', and that stops the whole configuration. A
+        feature that isn't offered can't be installed, so the rule is met.
+    #>
+    if ($OsVersion -eq '2025' -and $rule.Ensure -eq 'Absent' -and $rule.Name -in 'PNRP', 'PowerShell-v2')
+    {
+        $featureName = $rule.Name
+
+        Script (Get-ResourceTitle -Rule $rule)
+        {
+            GetScript = {
+                $feature = Get-WindowsFeature -Name $using:featureName -ErrorAction Stop
+                $state = if ($null -eq $feature) { 'NotOffered' } else { [string] $feature.InstallState }
+                return @{
+                    'Result' = $state
+                }
+            }
+
+            TestScript = {
+                $feature = Get-WindowsFeature -Name $using:featureName -ErrorAction Stop
+                return ($null -eq $feature -or -not $feature.Installed)
+            }
+
+            SetScript = {
+                $removal = Uninstall-WindowsFeature -Name $using:featureName -ErrorAction Stop
+                if ($removal.RestartNeeded -eq 'Yes')
+                {
+                    $global:DSCMachineStatus = 1
+                }
+            }
+        }
+
+        continue
+    }
+
     WindowsFeature (Get-ResourceTitle -Rule $rule)
     {
         Name   = $rule.Name
